@@ -123,11 +123,39 @@ Use openstack documentation for meaning of particular option.
                 cpu_count: 1
 
             vol_sz: 30
-            keypair_name: wally_vm_key
+            keypair_name: wally_vm_key # will create this keypair, if not exists
             name_templ: wally-{group}-{id}  # should always has {group} and {id}
             aa_group_name: wally-aa-{0} # should always has {0}
-            security_group: wally_ssh_to_everyone
+            security_group: wally_ssh_to_everyone # will create this group, if not exists
 
+### tests
 
-        
+VM spawning type and count.
+
+tests:
+    - start_test_nodes:
+        openstack:
+            creds: ENV # take openstack credentials from environment - on case if you run 'source openrc'
+                       # in console. Also may use 'cloud' - to use credentials from clouds section
+                       # or supply a path to openrc file
+            count: x1  # either exact vm count, or xNUM - in this case would spawn NUM VM's per compute node
+            cfg_name: wally_1024
+            network_zone_name: net04
+            flt_ip_pool: net04_ext
+
+        tests:         # list of test to run
+            - io:      # test type, only io for now
+                cfg: ceph   # load file path, or load name for loads, supplied with wally
+                params:   # load file parameters
+                    FILENAME: /dev/vdb
+                    NUM_ROUNDS: 7
+
+In case if you don't need to create vm:
+
+tests:
+    - io:
+        cfg: ceph
+        params:
+            FILENAME: /dev/vdb
+            NUM_ROUNDS: 7
 
