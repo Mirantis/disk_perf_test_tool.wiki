@@ -18,7 +18,7 @@ We would try to cut those tests, which are:
 
 For different type of testing system there would be a different tests selection:
 
-* [[HDD or local HDD RAID|HDD tests]]
-* [SSD or local SSD RAID]
-* [Ceph]
-* [Cinder over ISCSI]
+* [[HDD or local HDD RAID|HDD tests selection]]
+* [[SSD or local SSD RAID|SSD tests selection]]
+* [[Ceph|Ceph tests selection]]
+* [[Cinder over ISCSI|Cinder over ISCSI tests selection]]
