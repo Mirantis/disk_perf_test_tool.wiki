@@ -2,9 +2,11 @@ Wally requires two files to run a test - configuration file and load template(s)
 
 Configuration file is a [yaml](http://yaml.org/) file describes test options: cluster for tests, sensors configuration, vm spawning configuration, data storage, etc.
 
-Load file is a fio configuration file, extended with simple cycles and variable substitution. No template engine is used, because it parser should be stand-alone.
+Load file is a fio configuration file, extended with simple cycles and variable substitution. No template engine is used, because it parser should be stand-alone. 
 
-Configuration file consists of next sections:
+Wally has a set of configuration files in configs folder, use them as examples.
+
+Configuration file consists of next sections (all of them are obligatory):
 
 ### Clouds
 Describes clusters/clouds to be discovered for installing sensors/spawning VM's
@@ -24,7 +26,9 @@ url and creds is a mandatory parameted, rest - aren't.
         OS_PASSWORD: PASSWD
         OS_AUTH_URL: AUTH_URL
 
-just an ordinal Openstack [credentials](http://docs.openstack.org/api/quick-start/content/index.html#Compute_API_Quick_Start)
+just an ordinal Openstack [credentials](http://docs.openstack.org/api/quick-start/content/index.html#Compute_API_Quick_Start). In case if you using Openstack cluster, deployed with already
+described Fuel you don't need to provide auth data explicitly, just pass openstack cluster name
+as openstack_env parameter in fuel section.
 
     ceph: SSH_CREDENTIALS_FOR_CEPH_NODE
 
@@ -41,7 +45,88 @@ SSH_CREDENTIALS_FOR_CEPH_NODE - is either 'local' if you computer is connected t
 * ssh://ip_host:port:path_to_key_file
 * ssh://ip_host::path_to_key_file
 
+Current user would be used, if one not provided explicitly, ~/.ssh/id_rsa would be used as a
+keyfile if neither keyfile nor password is provided.
 
+### discover
+Coma separated list of clusters to be discovered. Allowed items are:
+
+* fuel+openstack
+* ceph
+* openstack
+* fuel_openrc_only - means "just grab openstack credentials from Fuel"
+
+During discovery Wally would found nodes and assign roles to them. This data is used to collect and process load data selectively and to run tests as well.
+
+
+### explicit_nodes
+List of already existing nodes with they roles.
+
+    explicit_nodes:
+        "SSH_CREDENTIALS1": ROLES
+        "SSH_CREDENTIALS2": ROLES
+        ....
+
+where ROLES is a coma separated list of next roles(same roles would be assigned to nodes during discovery):
+
+* testnode - tests would be executed on this node
+* compute - this node runs VM's
+* cinder - openstack storage node
+* ceph-osd - at least one ceph OSD daemon is running on this node
+* ceph-mon - ceph MON is running on this node
+
+### internal
+
+    internal:
+        var_dir_root: /tmp/perf_tests << Set directory to store all data
+
+### logging
+
+    logging:
+        extra_logs: 1 << Set DEBUG level for logs
+
+### sensors
+
+Load sensors settings. The main part is roles_mapping section, where you select which sensors
+to collect from what type of nodes. Here is a typical configuration
+
+sensors:
+    roles_mapping:
+        testnode: system-cpu, block-io
+        compute: system-cpu
+        ceph-osd: system-cpu, block-io
+
+Allowed types of sensor are:
+
+* block-io << block devices
+* net-io << network
+* system-cpu << CPU
+* system-ram << RAM
+* perprocess-cpu << per-process CPU
+* perprocess-ram << per-process RAM
+
+### node_configs
+Contains configurations for nodes to be spawned. Contains set of blocks, each contains set of VM settins.
+Use openstack documentation for meaning of particular option.
+
+    node_configs:
+        wally_1024:
+            image:
+                name: wally_ubuntu
+                url: https://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-disk1.img
+                creds: "ssh://ubuntu@{ip}::{private_key_path}" # should always has {ip} and
+                                                               # {private_key_path} sections
+            flavor:
+                name: wally_1024
+                hdd_size: 50
+                ram_size: 1024
+                cpu_count: 1
+
+            vol_sz: 30
+            keypair_name: wally_vm_key
+            name_templ: wally-{group}-{id}  # should always has {group} and {id}
+            aa_group_name: wally-aa-{0} # should always has {0}
+            security_group: wally_ssh_to_everyone
 
 
         
