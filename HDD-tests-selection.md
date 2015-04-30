@@ -2,7 +2,7 @@
 
 Common parameters:
 * vm_count = 1 (no VM, only local host)
-* num retries = 7 (**under disscussion**)
+* number retries = 7 (**under disscussion**)
 * size = 10G
 * ramp_time = 5
 * runtime = 30
@@ -44,6 +44,24 @@ if (BUFFER_SIZE / TEST_FILE_SIZE) << 1 (<< means much smaller)
 ASYNC_BW_1M = DIRECT_BW_1M, as this is maximum write performance and merging has no effects on linear operations.
 
 *NEED TO ATTACH DIRECT VS ASYNC PERFORMANCE COMPARISON PLOT*
+
+
+##### Absence of block other sizes, than 4k and 1M
+https://mirantis.jira.com/wiki/display/MOL/Procedure+and+tests+selection
+
+##### Only one thread for direct write
+
+##### Thread limitation for read/sync write modes
+
+##### Only one thread for sequential operations
+
+##### File size
+
+##### Test run and rumpup times
+
+##### Number of retries
+
+##### Results distribution
 
 
 
