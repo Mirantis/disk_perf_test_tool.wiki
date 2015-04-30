@@ -11,8 +11,6 @@ Use next configuration file:
     tests:
         - io:
             cfg: hdd
-            prefill_files: false
-            use_sudo: false
             test_logging: true
             params:
                 FILENAME: PATH_TO_FILE_OR_DEVICE
