@@ -38,10 +38,10 @@ which isn't relay on disk performance, but only on you disk cache size, file siz
 
 That's mean that we can estimate async performance from direct performance quite reliable.
 
-Random async IOPS for small blocks = RANDOM_DIRECT_IOPS_FOR_SAME_BLOCKS * (1 + BUFFER_SIZE / TEST_FILE_SIZE), 
+ASYNC_IOPS_4k = DIRECT_IOPS_4k * (1 + BUFFER_SIZE / TEST_FILE_SIZE), 
 if (BUFFER_SIZE / TEST_FILE_SIZE) << 1 (<< means much smaller)
 
-Seq async BW for large blocks = SEQ_DIRECT_BW_FOR_SAME_BLOCKS, as this is maximum write performance.
+ASYNC_BW_1M = DIRECT_BW_1M, as this is maximum write performance and merging has no effects on linear operations.
 
 *NEED TO ATTACH DIRECT VS ASYNC PERFORMANCE COMPARISON PLOT*
 
