@@ -4,7 +4,10 @@ Configuration file is a [yaml](http://yaml.org/) file describes test options: cl
 
 Load file is a fio configuration file, extended with simple cycles and variable substitution. No template engine is used, because it parser should be stand-alone. 
 
-Wally has a set of configuration files in configs folder, use them as examples.
+Wally reads config file, setup environment, than takes load file, compile it into set of fio task files and run fio simultaneously across all selected nodes. After that store all data into yaml files and
+creates some reports. Read more about stages here - [Wally workscheme](https://mirantis.jira.com/wiki/display/MOL/Workscheme), 
+
+There a set of configuration files in configs folder, use them as examples.
 
 Configuration file consists of next sections (all of them are obligatory):
 
