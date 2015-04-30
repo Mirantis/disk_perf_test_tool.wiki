@@ -12,3 +12,8 @@ Tests:
 * randread, 4KiB, direct, th_count={1, 5, 10, 15, 40}
 * randwrite, 16MiB, direct, th_count={1, 2, 3, 10}
 * randread, 16MiB, direct, th_count={1, 2, 3, 10}
+
+### Selection reasoning
+
+####
+
