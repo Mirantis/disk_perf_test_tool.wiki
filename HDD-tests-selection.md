@@ -59,9 +59,8 @@ https://mirantis.jira.com/wiki/display/MOL/Procedure+and+tests+selection
 
 ##### Only one thread for direct write
 
-Direct mode means, that data don'r goes to FS cache, but into drives IO queue directly instead. Write process don't waits for requests to be written on disk and continue execution after request was placed
-into driver queue. In case if queue full - process blocked until there would be a space for new request.
-Typical (driver queue size + SATA NCQ HDD queue size) is about 100 requests or 8-64MiB. Single thread fills driver and disk write queue completely in direct mode. Additional threads don't increase IOPS, latency increased linearly with increasing thread count.
+Direct mode means, that data goes into drives IO queue directly, bypassing FS cache. Write process don't waits for requests to be written on disk and continue execution after request was placed
+into driver queue. In case if queue is full - process blocked until there would be a space for new request. Typical  size of driver queue and SATA NCQ HDD queue is smallest from ~100 requests or 8-64MiB size. Single thread fills driver and disk write queue completely in direct mode in couple of milliseconds. Additional threads don't increase IOPS, latency increases linearly with increasing thread count.
 
 *NEED TO ATTACH PLOT HERE*
 
