@@ -45,23 +45,40 @@ ASYNC_BW_1M = DIRECT_BW_1M, as this is maximum write performance and merging has
 
 *NEED TO ATTACH DIRECT VS ASYNC PERFORMANCE COMPARISON PLOT*
 
+***
 
 ##### Absence of block other sizes, than 4k and 1M
 https://mirantis.jira.com/wiki/display/MOL/Procedure+and+tests+selection
 
 ##### Only one thread for direct write
 
+Direct mode means, that data don'r goes to FS cache, but into drives IO queue directly instead. Write process don't waits for requests to be written on disk and continue execution after request was placed
+into driver queue. In case if queue full - process blocked until there would be a space for new request.
+Typical (driver queue size + SATA NCQ HDD queue size) is about 100 requests or 8-64MiB. Single thread fills driver and disk write queue completely in direct mode. Additional threads don't increase IOPS, latency increased linearly with increasing thread count.
+
+*NEED TO ATTACH PLOT HERE*
+
 ##### Thread limitation for read/sync write modes
+
+Read and sync write performance (IOPS/BW) increased when more threads operate on same device in parallel. Latency increased as well. This happened due to requests reordering, described above in 'Absence of async mode' section. In sync mode each thread/process waits till HDD acknowledge that request data successfully written in disk and don't issue new request until ACK received. That means that in case of single thread driver and HDD has no chance to optimize head movement. With X thread (X-1) requests are waiting in queue and can be reordered. Yet with increasing X reordering optimization became smaller and smaller. Usually after ~100  thread there no improvement anymore. Along with increasing IOPS latency also increases.
+Somewhere around 100 threads latency start increasing linearly - that mean that new requests justs gets queued, but don't improve performance anymore.
+
+*NEED TO ATTACH PLOT HERE*
 
 ##### Only one thread for sequential operations
 
+With two or more threads linear operation would became random, as write requests from different threads would interleaves.
+
 ##### File size
 
-##### Test run and rumpup times
+File size should be large enough to make possibility of merging write requests in direct mode negligible.
+
+100(avg IO queue) * (FILE_SZ / BLOCK_SZ) << 1. 10Gb is more then enough. 
+
+##### Test run and rump-up times
 
 ##### Number of retries
 
 ##### Results distribution
 
-
-
+Distribution is tested on couple of HDD and found to be very close to normal.
