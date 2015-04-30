@@ -88,3 +88,4 @@ File size should be large enough to make possibility of merging write requests i
 ##### Results distribution
 
 Distribution is tested on couple of HDD and found to be very close to normal.
+*NEED TO ATTACH PLOT AND DISTRIBUTION PROPERTIES HERE*
