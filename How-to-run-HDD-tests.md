@@ -15,7 +15,7 @@ Use next configuration file:
             use_sudo: false
             test_logging: true
             params:
-                FILENAME: /media/koder/a5230078-4c27-4c3b-99aa-26148e78b2e7/xxx.bin
+                FILENAME: PATH_TO_FILE_OR_DEVICE
                 NUM_ROUNDS: 7
 
     logging:
