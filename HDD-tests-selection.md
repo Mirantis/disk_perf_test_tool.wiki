@@ -48,6 +48,13 @@ ASYNC_BW_1M = DIRECT_BW_1M, as this is maximum write performance and merging has
 ***
 
 ##### Absence of block other sizes, than 4k and 1M
+
+In short: request process time can be calculated with next formula with high level of confidence
+
+TIME = 1 / IOPS = SEEK_TIME + BLOCK_SIZE / INTERNAL_BANDWIDTH
+
+This formula has only two parameters - SEEK_TIME and INTERNAL_BANDWIDTH, which can be determined using IOPS for two block sizes. Better to use small and large ones to decrease influence of measurement errors.
+
 https://mirantis.jira.com/wiki/display/MOL/Procedure+and+tests+selection
 
 ##### Only one thread for direct write
