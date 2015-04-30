@@ -17,3 +17,5 @@ Read more about:
 
 * [[How to test HDD]]
 * [[How to test Ceph]]
+* [[What tests are run for HDD and why|HDD tests selection]]
+
