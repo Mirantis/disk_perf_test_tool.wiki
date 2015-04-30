@@ -168,9 +168,9 @@ located in wallt/suits/io dorectory.
 
 Tests, available with wally:
 
-* hdd - [[HDD|How to run local HDD tests]] test suite
-* ceph - [[ceph|How to run local HDD tests]] test suite
-* check_distribution (data postprocessing and reports under development) - run a lot of small tests, plot distribution histogram and provide some stat info 
+* hdd - [[HDD|How to run HDD tests]] test suite
+* ceph - [[ceph|How to run Ceph tests]] test suite
+* check_distribution (data post processing and reports under development) - run a lot of small tests, plot distribution histogram and provide some stat info 
 * check_linearity (reports under development) - run tests with different block sizes and check results [linearity](https://mirantis.jira.com/wiki/display/MOL/Procedure+and+tests+selection)
 * vm_count_ec2 (under development) - check how many VM's with EC2 SLA (BW - 60MiBps, 100 IOPS, 30ms lat) can run this cloud
 
