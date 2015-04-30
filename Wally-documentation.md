@@ -15,5 +15,5 @@ and process it results.
 
 Read more about:
 
-* [[How to test HDD|How to run HDD tests]]
-* [[How to test Ceph|How to run Ceph tests]]
+* [[How to test HDD]]
+* [[How to test Ceph]]
