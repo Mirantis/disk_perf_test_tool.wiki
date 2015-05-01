@@ -15,6 +15,7 @@ and process it results.
 
 Read more about:
 
+* [[How to run wally]]
 * [[How to test HDD]]
 * [[How to test Ceph in Openstack (Fuel)]]
 * [[How to test Ceph without Openstack]]
