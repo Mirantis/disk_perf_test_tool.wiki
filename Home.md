@@ -2,8 +2,8 @@ Wally is a performance test tool for block storage(s).
 
 Wally has next features:
 
-* A set of crafted and polished test suites to get reliable performance report for hdd/ceph in short time (~ 2h). Build-in suites produces html reports with plots
-* Test performance of block devices or files
+* A set of crafted and polished test suits to get reliable performance report for hdd/ceph in short time (~ 2h). Build-in suites produces a html reports
+* Test performance of block devices and files
 * Run test on set of nodes simultaneously
 * Test preexisting nodes or spawn new using Openstack
 * Integration with Ceph, Openstack and [Fuel](https://wiki.openstack.org/wiki/Fuel)
