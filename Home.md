@@ -17,6 +17,6 @@ Read more about:
 
 * [[How to run wally]]
 * [[How to test HDD]]
-* [[How to test Ceph in Openstack (Fuel)]]
+* [[How to test Ceph with Openstack (Fuel)]]
 * [[How to test Ceph without Openstack]]
 * [[What tests are run for HDD and why|HDD tests selection]]
