@@ -19,4 +19,5 @@ Read more about:
 * [[How to test HDD]]
 * [[How to test Ceph with Openstack (Fuel)]]
 * [[How to test Ceph without Openstack]]
-* [[What tests are run for HDD and why|HDD tests selection]]
+* [[What tests wally run for HDD and why|HDD tests selection]]
+* [[What tests wally run for Ceph and why|Ceph tests selection]]
