@@ -21,3 +21,6 @@ Read more about:
 * [[How to test Ceph without Openstack]]
 * [[What tests wally run for HDD and why|HDD tests selection]]
 * [[What tests wally run for Ceph and why|Ceph tests selection]]
+* [[How to get resource consumption|Resource consumption calculator]]
+* [[How to get bottleneck report|Bottleneck hunter]]
+* [[Roadmap|Roadmap]]
