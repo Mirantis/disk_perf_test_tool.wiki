@@ -1,0 +1,10 @@
+* Cut out a library with main components and merge it with [shaker]
+* MySQL TPC-C tests
+* Add SPC-1 test with (Pblio)[https://github.com/pblcache/pblcache/wiki/Pblio]
+* Improve ceph tests
+* Improve output graphs with matplotlib
+* Plot raw sensors data into sensor report
+* Improve bottleneck/resource reports and generate them for each run
+* Generate latency histograms
+* Generate vm difference report
+* Add long-running loads
