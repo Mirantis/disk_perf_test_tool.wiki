@@ -9,3 +9,4 @@
 * Generate latency histograms
 * Generate vm difference report
 * Add long-running loads
+* Evaluate libasio for read operations with different qsize
