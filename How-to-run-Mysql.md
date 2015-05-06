@@ -23,3 +23,5 @@ command example for running tests:
 
      python -m wally mysql.yaml
     
+### Limitations
+Works only on root filesystem
