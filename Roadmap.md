@@ -4,6 +4,7 @@
 * Improve ceph tests
 * Improve output graphs with matplotlib
 * Plot raw sensors data into sensor report
+* Use rrdpython to store sensor data
 * Improve bottleneck/resource reports and generate them for each run
 * Generate latency histograms
 * Generate vm difference report
