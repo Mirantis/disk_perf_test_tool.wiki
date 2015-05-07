@@ -4,18 +4,14 @@ create yaml config for mysql test
 
 mysql.yaml samle:
 
-    explicit_nodes:
-        "ssh://USER@HOST::KEY_FILE": testnode
-    
+    # tests part 
     tests:
         - mysql:
-            cfg: mysql
-    
-    internal:
-        var_dir_root: /tmp/perf_tests
-    
-    logging:
-        extra_logs: 1
+            warehouses: 20
+        - pgbench:
+            num_clients: 4
+            transactions_per_client: 10
+
 
 ### Run tests 
 
