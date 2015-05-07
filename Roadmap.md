@@ -1,3 +1,4 @@
+* Update task format to utilize new fio task files features
 * Cut out a library with main components and merge it with [shaker]
 * MySQL TPC-C tests
 * Add SPC-1 test with [Pblio](https://github.com/pblcache/pblcache/wiki/Pblio)
