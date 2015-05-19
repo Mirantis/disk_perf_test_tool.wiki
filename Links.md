@@ -1,0 +1,16 @@
+Pages:
+
+* [A Nine Year Study of File System and Storage Benchmarking](http://www.fsl.cs.sunysb.edu/docs/fsbench/fsbench.pdf)
+* [Lies, Damn Lies and File System Benchmarks](http://www.linux-mag.com/cache/7464/1.html)
+* [USE method](http://www.brendangregg.com/usemethod.html)
+* [SPC tests](http://www.storageperformance.org/home/)
+* [Как правильно мерять производительность диска](http://habrahabr.ru/post/154235/)
+
+Tools
+
+* [fio](https://github.com/axboe/fio)
+* [iozone](http://www.iozone.org/)
+* [bonnie++](http://www.coker.com.au/bonnie++/)
+* [iometer](http://www.iometer.org/)
+* [pblio](https://github.com/pblcache/pblcache/wiki/Pblio) - opensource SPC-1 implementation
+* [blktrace, seekwatcher](https://oss.oracle.com/~mason/seekwatcher/)
