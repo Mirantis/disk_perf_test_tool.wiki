@@ -5,6 +5,7 @@ Pages:
 * [USE method](http://www.brendangregg.com/usemethod.html)
 * [SPC tests](http://www.storageperformance.org/home/)
 * [Как правильно мерять производительность диска](http://habrahabr.ru/post/154235/)
+* [O_SYNC vs O_DIRECT](http://www.codeproject.com/Articles/460057/HDD-FS-O_SYNC-Throughput-vs-Integrity)
 
 Tools
 
