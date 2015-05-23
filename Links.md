@@ -15,6 +15,7 @@ Tools
 * [iometer](http://www.iometer.org/)
 * [pblio](https://github.com/pblcache/pblcache/wiki/Pblio) - opensource SPC-1 implementation
 * [blktrace, seekwatcher](https://oss.oracle.com/~mason/seekwatcher/)
+* [The Ceph Benchmarking Tool](https://github.com/ceph/cbt)
 
 Performance tests
 
