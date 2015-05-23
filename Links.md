@@ -18,4 +18,4 @@ Tools
 
 Performance tests
 
-* Measure Ceph RBD performance in a quantitative way [I](https://software.intel.com/en-us/blogs/2013/10/25/measure-ceph-rbd-performance-in-a-quantitative-way-part-i), [II](https://software.intel.com/en-us/blogs/2013/11/20/measure-ceph-rbd-performance-in-a-quantitative-way-part-ii)
+* Measure Ceph RBD performance in a quantitative way [part I](https://software.intel.com/en-us/blogs/2013/10/25/measure-ceph-rbd-performance-in-a-quantitative-way-part-i), [part II](https://software.intel.com/en-us/blogs/2013/11/20/measure-ceph-rbd-performance-in-a-quantitative-way-part-ii)
