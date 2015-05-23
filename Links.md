@@ -15,3 +15,7 @@ Tools
 * [iometer](http://www.iometer.org/)
 * [pblio](https://github.com/pblcache/pblcache/wiki/Pblio) - opensource SPC-1 implementation
 * [blktrace, seekwatcher](https://oss.oracle.com/~mason/seekwatcher/)
+
+Performance tests
+
+* Measure Ceph RBD performance in a quantitative way [I](https://software.intel.com/en-us/blogs/2013/10/25/measure-ceph-rbd-performance-in-a-quantitative-way-part-i), [II](https://software.intel.com/en-us/blogs/2013/11/20/measure-ceph-rbd-performance-in-a-quantitative-way-part-ii)
