@@ -6,6 +6,7 @@ Pages:
 * [SPC tests](http://www.storageperformance.org/home/)
 * [Как правильно мерять производительность диска](http://habrahabr.ru/post/154235/)
 * [O_SYNC explained](http://www.codeproject.com/Articles/460057/HDD-FS-O_SYNC-Throughput-vs-Integrity)
+* [SSD explained](http://codecapsule.com/2014/02/12/coding-for-ssds-part-1-introduction-and-table-of-contents/)
 
 Tools
 
