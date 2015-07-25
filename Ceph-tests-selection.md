@@ -22,4 +22,6 @@ Tests measure:
   merged and results performance would be wrong. Also due to fio limitation
   it's impossible to run different threads from different offset easily.
 
+[Report example](http://koder-ua.github.io/random/ceph_example.html)
+
 
