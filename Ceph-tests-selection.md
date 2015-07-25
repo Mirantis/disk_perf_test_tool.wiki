@@ -1,3 +1,5 @@
+[Report example](http://koder-ua.github.io/random/ceph_example.html)
+
 Next tests are included into default ceph suite.
 
 Common parameters:
@@ -21,7 +23,3 @@ Tests measure:
   "Real" linear writes from different threads into the same block would be 
   merged and results performance would be wrong. Also due to fio limitation
   it's impossible to run different threads from different offset easily.
-
-[Report example](http://koder-ua.github.io/random/ceph_example.html)
-
-
