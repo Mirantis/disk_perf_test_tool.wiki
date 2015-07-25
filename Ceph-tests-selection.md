@@ -1,4 +1,4 @@
-[Report example](http://koder-ua.github.io/random/ceph_example.html)
+[Report example](http://koder-ua.github.io/random/ceph_report.html)
 See [[How-to-interpret-performance-reports]] for interpretation.
 
 Test starts(as all other tests) from filling test file with
