@@ -2,7 +2,7 @@ Performance report contains next objects:
 
 * IOPS - input/output operations per second, count
 * BW - bandwidth, measured in MiBps or KiBps
-* Latency - time(in ms) which single operation takes. As many operations may be executed in parallel latency isn't equals to 1000/IOPS ms.
+* Latency - time(in ms) for single operation. As many operations may be executed in parallel latency isn't equals to 1000/IOPS ms.
 * Deviation 95% (range) - with 95% probability each measurement fail into this range
 * Confidence 95% (range) - with 95% probability "real" value fail into this range
 * Median, 95% - median value and 95th percentile, respectively
