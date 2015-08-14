@@ -10,7 +10,7 @@ Wally has next features:
 * Bottleneck hunter(c)(r) and resource usage calculator
 * Easy to use load configuration files
 
-Wally don't creates a load itself, it uses [fio](http://git.kernel.dk/?p=fio.git;a=summary) instead
+Wally does not create a load itself, it uses [fio](http://git.kernel.dk/?p=fio.git;a=summary) instead
 and process it results. 
 
 Read more about:
