@@ -24,9 +24,13 @@ create virtualenv for tests
 install needed packages, download and install oslo.messaging
 
 ### Testing
-Script starts \<num_servers\> rpc-servers simulator processes and one rpc-client process with \<num_clients\> client threads.
+Script starts \<num_servers\> rpc-servers simulator processes and one rpc-client process with \<num_clients\> client threads. 
+
+Simulator proccesses run for defined period of time (/<timeout/> in config)
 Client receives list of targets to use (\<topic\>.\<server\>)
 Targets are product of topics and all servers that we use for testing. So min number of clients should be  num_topics * num_nodes.
+
+After tests finished we collect number of sent messages from client log and number of received messages from servers logs
 
 ### Bugs and limitations:
 1. Zmq: config file for zmq is hardcoded in wally/suits/omgbench/run.sh lines 66-68
