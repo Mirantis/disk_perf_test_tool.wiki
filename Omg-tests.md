@@ -31,3 +31,5 @@ Targets are product of topics and all servers that we use for testing. So min nu
 ### Bugs and limitations:
 1. Zmq: config file for zmq is hardcoded in wally/suits/omgbench/run.sh lines 66-68
 2. rpc-servers for creating target are taken from /etc/hosts. In line 80 controller's hostnames are removed from output (grep -v <node-name>)
+3. Setting node_limit will not affect targets used (we will try to send messages for non-existed targets).
+4. Works only with in openstack env. Will not work with explicit nodes because /etc/hosts file used
