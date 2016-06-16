@@ -26,11 +26,12 @@ install needed packages, download and install oslo.messaging
 ### Testing
 Script starts \<num_servers\> rpc-servers simulator processes and one rpc-client process with \<num_clients\> client threads. 
 
-Simulator proccesses run for defined period of time (/<timeout/> in config)
+Simulator client threads send defined number of messages (/<num_messages/> in config)
 Client receives list of targets to use (\<topic\>.\<server\>)
 Targets are product of topics and all servers that we use for testing. So min number of clients should be  num_topics * num_nodes.
 
-After tests finished we collect number of sent messages from client log and number of received messages from servers logs
+After tests finished we collect statistics from client log and servers logs.
+Aggregate results and print it to console.
 
 NOTE: there is a bug with simulator rpc-server hanging. Workaround is here: https://review.openstack.org/#/c/318504/. You will need to add this patch to prepare.sh until this problem is not fixed in master
 
