@@ -32,8 +32,13 @@ Targets are product of topics and all servers that we use for testing. So min nu
 
 After tests finished we collect number of sent messages from client log and number of received messages from servers logs
 
+NOTE: there is a bug with simulator rpc-server hanging. Workaround is here: https://review.openstack.org/#/c/318504/. You will need to add this patch to prepare.sh until this problem is not fixed in master
+
+### Test specific patch
+If you need to test some particular patch you need to add git checkout/pull/other command to prepare.sh.
+Notice that it will check if virtualenv exists so you will need to delete virtualenv first.
+
 ### Bugs and limitations:
-1. Zmq: config file for zmq is hardcoded in wally/suits/omgbench/run.sh lines 66-68
-2. rpc-servers for creating target are taken from /etc/hosts. In line 80 controller's hostnames are removed from output (grep -v \<node-name\>)
-3. Setting node_limit will not affect targets used (we will try to send messages for non-existed targets).
-4. Works only with in openstack env. Will not work with explicit nodes because /etc/hosts file used
+1. rpc-servers for creating target are taken from /etc/hosts. Controller's hostnames are removed from output (grep -v \<node-name\>)
+2. Setting node_limit will not affect targets used (we will try to send messages for non-existed targets).
+3. Works only with in openstack env. Will not work with explicit nodes because /etc/hosts file used
